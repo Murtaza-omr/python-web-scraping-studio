@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استوديو استخراج الويب ببايثون | Python Web Scraping Studio — المبرمج مرتضى</title>
+<style>
+:root{--bg:#070b1a;--card:rgba(255,255,255,.07);--card2:rgba(255,255,255,.11);--txt:#f2f5ff;--mut:#aab6d8;--acc:#22d3ee;--acc2:#a78bfa;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185;--red:#ef4444;--bd:rgba(255,255,255,.14)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -5%,rgba(167,139,250,.35),transparent 60%),radial-gradient(800px 500px at 10% 0%,rgba(34,211,238,.28),transparent 60%),var(--bg);color:var(--txt);line-height:1.6}
+.wrap{max-width:1180px;margin:auto;padding:18px 14px 90px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px;border:1px solid var(--bd);border-radius:22px;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+h1{margin:0;font-size:clamp(22px,4vw,36px)}h2{margin:0 0 10px;font-size:20px;display:flex;gap:9px;align-items:center}h3{margin:14px 0 8px}
+.sub{color:var(--mut)}.credit{color:var(--acc);font-weight:700}
+.card{margin-top:16px;padding:18px;border:1px solid var(--bd);border-radius:22px;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.35);animation:rise .5s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.metric{padding:14px;border-radius:16px;background:var(--card2);border:1px solid var(--bd);transition:transform .25s}.metric:hover{transform:translateY(-3px)}
+.metric b{font-size:28px;display:block;color:#fff;overflow-wrap:anywhere}.metric span{color:var(--mut);font-size:13px}
+.ico{width:26px;height:26px;flex:0 0 auto;color:var(--acc);transition:transform .35s}.card:hover .ico,.card:active .ico{transform:rotate(-8deg) scale(1.12)}
+button,.btn{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#06101f;border:0;padding:10px 16px;border-radius:12px;font-weight:800;cursor:pointer;transition:transform .2s,filter .2s;font-family:inherit;min-height:44px}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}button:active{transform:scale(.97)}button.ghost{background:rgba(255,255,255,.1);color:var(--txt);border:1px solid var(--bd)}
+button:disabled{opacity:.55;cursor:wait;transform:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--bd);background:rgba(0,0,0,.32);color:var(--txt);font-family:inherit;margin:4px 0 10px;font-size:16px}
+textarea{min-height:130px;font-family:ui-monospace,Consolas,monospace;font-size:16px;direction:ltr;text-align:left}
+label{font-size:13px;color:var(--mut);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row>*{flex:1 1 0;min-width:0}.row .shrink{flex:0 0 auto}
+.field{padding:12px;border:1px solid var(--bd);border-radius:16px;background:rgba(0,0,0,.22);margin-bottom:10px;overflow-wrap:anywhere}
+table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--bd);padding:9px;text-align:start;vertical-align:top;word-break:break-word}th{color:var(--acc)}caption{text-align:start;color:var(--mut);padding:8px;font-size:13px}
+.tblwrap{overflow-x:auto;border:1px solid var(--bd);border-radius:14px}
+.barRow{display:grid;grid-template-columns:110px 1fr 62px;gap:10px;align-items:center;margin:8px 0;font-size:13px}
+.barRow>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:16px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--ok));transition:width .8s ease}
+#log{max-height:170px;overflow:auto;font-size:13px;color:var(--mut);padding-inline-start:18px}
+pre{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;background:rgba(0,0,0,.4);padding:14px;border-radius:14px;direction:ltr;text-align:left;font-size:12.5px;max-height:420px;overflow:auto}
+code{word-break:break-all}
+.msg{padding:11px 14px;border-radius:12px;margin:10px 0;display:none}.msg.show{display:block}.err{background:rgba(251,113,133,.16);border:1px solid var(--bad)}.okm{background:rgba(52,211,153,.15);border:1px solid var(--ok)}.warnm{background:rgba(251,191,36,.14);border:1px solid var(--warn)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:rgba(34,211,238,.18);border:1px solid var(--acc);font-size:12px;font-weight:800}
+.sampleBadge{display:none;padding:3px 12px;border-radius:99px;background:rgba(251,191,36,.2);border:1.5px dashed var(--warn);color:var(--warn);font-weight:900;font-size:12.5px;margin-inline-start:8px;vertical-align:middle}
+.sampleBadge.show{display:inline-block}
+.score{font-weight:900}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+footer{text-align:center;color:var(--mut);padding:26px 10px}footer a{color:var(--acc);font-weight:800;text-decoration:underline}
+.sr-only{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.fileBtn{display:inline-flex;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.fileBtn:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+#sabBall{position:fixed;bottom:20px;inset-inline-end:20px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fca5a5,var(--red) 55%,#991b1b);border:3px solid rgba(255,255,255,.65);cursor:pointer;z-index:60;box-shadow:0 12px 32px rgba(239,68,68,.5);animation:bob 3s ease-in-out infinite;padding:0}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.eye{position:absolute;top:20px;width:13px;height:17px;background:#fff;border-radius:50%;overflow:hidden}
+.eye.l{left:15px}.eye.r{right:15px}.pupil{position:absolute;width:7px;height:7px;background:#111;border-radius:50%;left:3px;top:5px;transition:transform .08s}
+#sabPanel{position:fixed;bottom:96px;inset-inline-end:16px;width:min(380px,calc(100vw - 32px));max-height:70dvh;display:none;flex-direction:column;z-index:61;border-radius:20px;border:1px solid var(--bd);background:rgba(10,14,32,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6);opacity:0;transform:translateY(14px) scale(.98);transition:opacity .25s ease,transform .25s ease}
+#sabPanel.open{display:flex;opacity:1;transform:none}
+#sabPanel.closing{display:flex;opacity:0;transform:translateY(14px) scale(.98)}
+#sabHead{padding:13px 16px;background:linear-gradient(135deg,rgba(239,68,68,.35),rgba(167,139,250,.3));font-weight:900;display:flex;justify-content:space-between;align-items:center}
+#sabClose{min-height:40px;min-width:44px}
+#sabMsgs{padding:12px;overflow:auto;flex:1;font-size:14px}.sm{margin:8px 0;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.09)}.sm.me{background:rgba(34,211,238,.2);margin-inline-start:36px}.sm.bot{margin-inline-end:36px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;padding:0 12px 8px}.chip{font-size:12px;padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.1);color:var(--txt);border:1px solid var(--bd);min-height:40px}
+#sabForm{display:flex;gap:8px;padding:10px;border-top:1px solid var(--bd)}#sabForm input{margin:0}
+@media(max-width:760px){.two{grid-template-columns:1fr}.barRow{grid-template-columns:80px 1fr 56px}}
+@media(max-width:640px){.row>*{flex:1 1 100%}.row.btnRow>*{flex:1 1 45%}.row .shrink{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div><h1 id="hTitle"></h1><div class="sub" id="hSub"></div><div class="credit">المبرمج مرتضى / Programmer Mortada</div></div>
+<button id="langBtn" class="ghost shrink" type="button"></button>
+</header>
+<main>
+<section class="card" id="dashCard">
+<h2><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span data-i="dash"></span><span class="sampleBadge"></span></h2>
+<div class="grid" id="metrics"></div>
+<div class="two">
+<div><h3 data-i="chartComplete"></h3><div id="bars"></div></div>
+<div><h3 data-i="chartTypes"></h3><div class="row"><svg id="donut" width="150" height="150" viewBox="0 0 150 150" role="img"></svg><div id="donutLegend"></div></div></div>
+</div>
+<h3 data-i="eventLog"></h3><ul id="log"></ul>
+</section>
+
+<section class="card">
+<h2><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3M9 8l-2 4 2 4M15 8l2 4-2 4"/></svg><span data-i="source"></span></h2>
+<p class="sub" data-i="sourceHelp"></p>
+<label for="htmlIn" data-i="htmlLabel"></label>
+<textarea id="htmlIn" spellcheck="false" placeholder="<html>…</html>"></textarea>
+<div class="row btnRow">
+<button type="button" id="sampleBtn"></button>
+<label class="btn ghost shrink fileBtn"><input type="file" id="fileIn" class="sr-only" accept=".html,.htm,.txt"><span data-i="upload"></span></label>
+</div>
+<div class="row" style="margin-top:10px">
+<div><label for="urlIn" data-i="urlLabel"></label><input id="urlIn" dir="ltr" placeholder="https://example.com/products"></div>
+<button type="button" class="shrink" id="fetchBtn" style="margin-top:18px"></button>
+</div>
+<div class="msg" id="srcMsg" role="status"></div>
+</section>
+
+<section class="card">
+<h2><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span data-i="fields"></span></h2>
+<label for="rowSel" data-i="rowSel"></label><input id="rowSel" dir="ltr" value=".product">
+<div id="fieldsBox"></div>
+<div class="row btnRow"><button type="button" class="ghost" id="addFieldBtn"></button>
+<button type="button" id="extractBtn"></button></div>
+<div class="msg" id="extMsg" role="status"></div>
+<h3 data-i="robust"></h3><p class="sub" data-i="robustNote"></p><div id="robustBox"></div>
+</section>
+
+<section class="card">
+<h2><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10M15 10v10"/></svg><span data-i="results"></span><span class="sampleBadge"></span></h2>
+<div class="msg warnm" id="staleNote" role="status"></div>
+<label for="dedupe" style="display:flex;gap:8px;align-items:center;min-height:40px"><input type="checkbox" id="dedupe" style="width:auto;margin:0"><span data-i="dedupe"></span></label>
+<div class="tblwrap"><table id="tbl"></table></div>
+<p class="sub" id="showingNote"></p>
+<div class="row btnRow" style="margin-top:12px">
+<button type="button" id="csvBtn"></button><button type="button" id="jsonBtn"></button>
+<button type="button" class="ghost" id="cfgExpBtn"></button>
+<label class="btn ghost shrink fileBtn"><input type="file" id="cfgIn" class="sr-only" accept=".json"><span data-i="cfgImp"></span></label>
+<button type="button" class="ghost" id="saveBtn"></button><button type="button" class="ghost" id="loadBtn"></button>
+</div>
+<div class="msg" id="resMsg" role="status"></div>
+</section>
+
+<section class="card">
+<h2><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span data-i="robots"></span></h2>
+<p class="sub" data-i="robotsHelp"></p>
+<label for="robotsIn">robots.txt</label><textarea id="robotsIn" spellcheck="false">User-agent: *
+Disallow: /private/
+Allow: /private/public.html
+Crawl-delay: 2</textarea>
+<div class="row"><div><label for="robotsPath" data-i="robotsPath"></label><input id="robotsPath" dir="ltr" value="/private/data"></div>
+<div><label for="robotsUa" data-i="robotsUa"></label><input id="robotsUa" dir="ltr" value="MyBot"></div>
+<button type="button" class="shrink" id="robotsBtn" style="margin-top:18px"></button></div>
+<div class="msg" id="robotsMsg" role="status"></div>
+</section>
+
+<section class="card">
+<h2><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span data-i="paging"></span></h2>
+<label for="pagePattern" data-i="pagePattern"></label><input id="pagePattern" dir="ltr" value="https://example.com/products?page={page}">
+<div class="row">
+<div><label for="pStart" data-i="pStart"></label><input id="pStart" type="number" step="1" value="1"></div>
+<div><label for="pEnd" data-i="pEnd"></label><input id="pEnd" type="number" step="1" value="5"></div>
+<div><label for="pStep" data-i="pStep"></label><input id="pStep" type="number" step="1" value="1"></div>
+<div><label for="pDelay" data-i="pDelay"></label><input id="pDelay" type="number" step="0.1" min="0" value="1"></div>
+</div>
+<div class="row btnRow"><button type="button" id="pageBtn"></button><button type="button" class="ghost" id="pageCopyBtn"></button></div>
+<div class="msg" id="pageMsg" role="status"></div><pre id="pageOut"></pre>
+</section>
+
+<section class="card">
+<h2><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 4l-2 16"/></svg><span data-i="codegen"></span></h2>
+<div class="row btnRow">
+<button type="button" class="codeTab" data-k="bs" aria-pressed="true">BeautifulSoup</button>
+<button type="button" class="codeTab ghost" data-k="scrapy" aria-pressed="false">Scrapy</button>
+<button type="button" class="codeTab ghost" data-k="stdlib" aria-pressed="false" data-i="stdlibTab"></button>
+</div>
+<pre id="codeOut"></pre>
+<div class="row btnRow"><button type="button" id="codeCopyBtn"></button><button type="button" class="ghost" id="codeDlBtn"></button></div>
+<div class="msg" id="codeMsg" role="status"></div>
+</section>
+</main>
+<footer id="foot"></footer>
+</div>
+
+<button id="sabBall" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="sabPanel"><span class="eye l"><span class="pupil"></span></span><span class="eye r"><span class="pupil"></span></span></button>
+<div id="sabPanel" role="dialog" aria-modal="false">
+<div id="sabHead"><span id="sabTitle">🔴 صابونة AI</span><button type="button" class="ghost" id="sabClose" style="padding:4px 10px">✕</button></div>
+<div id="sabMsgs" aria-live="polite"></div><div class="chips" id="sabChips"></div>
+<form id="sabForm"><label class="sr-only" for="sabIn" id="sabInLabel"></label><input id="sabIn" autocomplete="off"><button type="submit" id="sabSend"></button></form>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lang="ar";
+const I={
+ar:{title:"استوديو استخراج الويب ببايثون",sub:"استخرج بيانات حقيقية من HTML بمحددات CSS، قيّم متانة المحددات، افحص robots.txt، خطّط الصفحات، وولّد كود بايثون جاهزاً.",langBtn:"English",
+dash:"لوحة التحكم الحقيقية",chartComplete:"اكتمال كل حقل ٪",chartTypes:"أنواع الاستخراج",eventLog:"سجل الأحداث الحقيقي",
+mRows:"صفوف مستخرجة",mFields:"حقول",mComplete:"الاكتمال ٪",mEmpty:"خلايا فارغة",mDup:"صفوف مكررة",mAvg:"متوسط طول النص",mRobust:"متانة المحددات (حقول+صف) /100",mSize:"حجم HTML / عناصر",
+source:"مصدر HTML",sourceHelp:"الصق HTML أو ارفعه أو حمّل نموذجاً تجريبياً مُعلَّماً بوضوح. HTML الملصق/المرفوع يُحلَّل محلياً بـ DOMParser ويبقى على جهازك؛ أما الجلب بالرابط فيتصل بالموقع المستهدف، والأسئلة العامة لصابونة AI تُرسل إلى خادم صابونة (بيانات مشروعك المحلية لا تُرسل).",
+htmlLabel:"كود HTML",sample:"تحميل نموذج تجريبي (Sample)",upload:"رفع ملف HTML",urlLabel:"رابط للجلب (قد يمنعه CORS)",fetch:"محاولة الجلب",
+fields:"منشئ الحقول",rowSel:"محدد الصف (العنصر المتكرر)",addField:"＋ إضافة حقل",extract:"استخراج البيانات",
+fName:"اسم الحقل",fSel:"محدد CSS",fType:"نوع الاستخراج",fAttr:"اسم السمة (attribute)",fRegex:"تنظيف Regex (اختياري — مجموعة الالتقاط ١ إن وُجدت، وإلا حذف كل المطابقات)",del:"حذف",
+tText:"نص",tAttr:"سمة",tHtml:"innerHTML",robust:"تقييم متانة المحددات",robustNote:"تقدير إرشادي (heuristic) لثبات المحدد أمام تغيّر الصفحة، وليس قياساً مضموناً. يشمل محدد الصف والحقول.",
+results:"البيانات المستخرجة",dedupe:"إزالة المكرر عند التصدير",csv:"تصدير CSV",json:"تصدير JSON",cfgExp:"تصدير الإعدادات",cfgImp:"استيراد الإعدادات",save:"حفظ محلياً",load:"تحميل المحفوظ",
+robots:"فاحص robots.txt",robotsHelp:"أخلاقياً: احترم robots.txt وشروط استخدام الموقع وحدود المعدل (rate limits) دائماً. القواعد المعبأة مسبقاً مثال توضيحي فقط — استبدلها بمحتوى robots.txt الحقيقي للموقع. تُطبَّق أطول قاعدة مطابقة، وAllow تتغلب عند التعادل.",
+robotsPath:"المسار المستهدف",robotsUa:"User-Agent",check:"فحص",
+paging:"مخطط الصفحات (Pagination)",pagePattern:"نمط الرابط مع {page}",pStart:"البداية",pEnd:"النهاية",pStep:"الخطوة",pDelay:"التأخير بين الطلبات (ثانية)",genUrls:"توليد الروابط",copyList:"نسخ القائمة",
+codegen:"توليد كود بايثون",stdlibTab:"مكتبة قياسية (stdlib)",copy:"نسخ الكود",dl:"تنزيل .py",
+noData:"لا توجد بيانات بعد — الصق HTML واضغط استخراج.",extracted:"تم استخراج",rowsWord:"صفاً حقيقياً.",invalidSel:"محدد CSS غير صالح",noHtml:"الصق HTML أولاً أو حمّل النموذج التجريبي.",
+sampleBadge:"بيانات نموذجية SAMPLE",sampleLoaded:"تم تحميل النموذج التجريبي المُعلَّم (بيانات نموذجية للتجربة فقط).",fileLoaded:"تم تحميل الملف",fetching:"جارٍ محاولة الجلب…",
+corsErr:"تعذّر الجلب من المتصفح — غالباً بسبب CORS: الموقع لم يسمح بالقراءة من نطاق آخر. هذا حدّ حقيقي للمتصفح وليس نجاحاً مزيفاً. الصق HTML يدوياً أو استخدم أداة بايثون scraper_studio.py المرفقة.",
+fetchOk:"تم جلب HTML بنجاح من الرابط.",copied:"تم النسخ.",saved:"تم الحفظ في localStorage (الإعدادات فقط، لا البيانات).",loaded:"تم تحميل الإعدادات المحفوظة.",noSave:"لا توجد إعدادات محفوظة.",
+cfgOk:"تم استيراد الإعدادات.",dlDone:"تم التنزيل.",needRows:"استخرج البيانات أولاً.",
+allowed:"مسموح ✅",blocked:"محظور ⛔",matched:"القاعدة المطابقة",noRule:"لا قاعدة مطابقة (مسموح افتراضياً)",crawlDelay:"Crawl-delay",
+pageStats:"طلبات مقدّرة",pageTime:"الوقت المقدّر بين أول وآخر طلب (ثانية)",pageBad:"أدخل نمطاً فيه {page} وأرقاماً صحيحة (النهاية ≥ البداية، الخطوة > 0).",
+rId:"معرّف id ثابت (+)",rTestid:"data-testid ثابت (+)",rClass:"كلاسات مستقرة (+)",rNth:"محدد nth-* هش (−)",rDeep:"سلسلة عميقة (−)",rGeneric:"وسم عام فقط (−)",rAttr:"سمة مستقرة (+)",rOk:"محدد معقول",rMany:"كلاسات كثيرة (−)",rInvalid:"محدد غير صالح (0)",rStar:"محدد شامل * ضعيف (−)",rUnstable:"سمة غير مستقرة style/onclick (−)",rRow:"محدد الصف",rBody:"فارغ: سيُستخدم جسم الصفحة كصف واحد",
+askPh:"اسأل صابونة AI…",send:"إرسال",thinking:"صابونة AI تفكّر…",unavail:"خدمة صابونة AI غير متاحة حالياً. أسئلة المشروع والبيانات ما تزال تعمل محلياً.",
+sabClose:"إغلاق مساعد صابونة AI",sabOpen:"فتح مساعد صابونة AI",donutLabel:"رسم أنواع الاستخراج",dashLabel:"لوحة التحكم",
+chips:["ما هذا المشروع؟","كيف أستخرج البيانات؟","كم صفاً استخرجت؟","ما نسبة الاكتمال؟","ما أضعف حقل؟","كيف أفحص robots.txt؟"],
+foot:"تواصل",phone:"هاتف",madeBy:"من صنع المبرمج مرتضى / Programmer Mortada"},
+en:{title:"Python Web Scraping Studio",sub:"Extract real data from HTML with CSS selectors, score selector robustness, check robots.txt, plan pagination, and generate ready Python code.",langBtn:"العربية",
+dash:"Real Dashboard",chartComplete:"Per-field completeness %",chartTypes:"Extraction types",eventLog:"Real event log",
+mRows:"Rows extracted",mFields:"Fields",mComplete:"Completeness %",mEmpty:"Empty cells",mDup:"Duplicate rows",mAvg:"Avg text length",mRobust:"Selector robustness (fields+row) /100",mSize:"HTML size / elements",
+source:"HTML source",sourceHelp:"Paste HTML, upload it, or load a clearly-labeled sample. Pasted/uploaded HTML is parsed locally with DOMParser and stays on your device; fetch-by-URL contacts the target site, and general Sabouna AI questions go to the Sabouna server (your local project data is not sent).",
+htmlLabel:"HTML code",sample:"Load labeled sample",upload:"Upload HTML file",urlLabel:"URL to fetch (CORS may block)",fetch:"Try fetch",
+fields:"Field builder",rowSel:"Row selector (repeating item)",addField:"+ Add field",extract:"Extract data",
+fName:"Field name",fSel:"CSS selector",fType:"Extraction type",fAttr:"Attribute name",fRegex:"Regex cleanup (optional — capture group 1 if present, else remove all matches)",del:"Delete",
+tText:"Text",tAttr:"Attribute",tHtml:"innerHTML",robust:"Selector robustness scoring",robustNote:"A heuristic estimate of how well a selector survives page changes, not a guaranteed measurement. Includes the row selector and fields.",
+results:"Extracted data",dedupe:"Dedupe on export",csv:"Export CSV",json:"Export JSON",cfgExp:"Export config",cfgImp:"Import config",save:"Save locally",load:"Load saved",
+robots:"robots.txt checker",robotsHelp:"Ethics: always respect robots.txt, the site's Terms of Service, and rate limits. The prefilled rules are only an example — replace them with the site's real robots.txt. Longest matching rule wins; Allow wins ties.",
+robotsPath:"Target path",robotsUa:"User-Agent",check:"Check",
+paging:"Pagination planner",pagePattern:"URL pattern with {page}",pStart:"Start",pEnd:"End",pStep:"Step",pDelay:"Delay between requests (sec)",genUrls:"Generate URLs",copyList:"Copy list",
+codegen:"Python code generation",stdlibTab:"Stdlib script",copy:"Copy code",dl:"Download .py",
+noData:"No data yet — paste HTML and click Extract.",extracted:"Extracted",rowsWord:"real rows.",invalidSel:"Invalid CSS selector",noHtml:"Paste HTML first or load the sample.",
+sampleBadge:"SAMPLE data",sampleLoaded:"Labeled sample loaded (demo data for trying the tool only).",fileLoaded:"File loaded",fetching:"Trying to fetch…",
+corsErr:"Browser fetch failed — usually CORS: the site does not allow reading from another origin. This is a real browser limit, not faked success. Paste the HTML manually or use the bundled scraper_studio.py CLI.",
+fetchOk:"HTML fetched successfully from the URL.",copied:"Copied.",saved:"Saved to localStorage (config only, not data).",loaded:"Saved config loaded.",noSave:"No saved config found.",
+cfgOk:"Config imported.",dlDone:"Downloaded.",needRows:"Extract data first.",
+allowed:"Allowed ✅",blocked:"Blocked ⛔",matched:"Matched rule",noRule:"No matching rule (allowed by default)",crawlDelay:"Crawl-delay",
+pageStats:"Estimated requests",pageTime:"Estimated time first-to-last request (sec)",pageBad:"Enter a pattern containing {page} and valid numbers (end ≥ start, step > 0).",
+rId:"Stable #id (+)",rTestid:"Stable data-testid (+)",rClass:"Stable classes (+)",rNth:"Fragile nth-* selector (−)",rDeep:"Deep chain (−)",rGeneric:"Generic tag only (−)",rAttr:"Stable attribute (+)",rOk:"Reasonable selector",rMany:"Many classes (−)",rInvalid:"Invalid selector (0)",rStar:"Weak universal * selector (−)",rUnstable:"Unstable style/onclick attribute (−)",rRow:"Row selector",rBody:"Empty: page body used as a single row",
+askPh:"Ask Sabouna AI…",send:"Send",thinking:"Sabouna AI is thinking…",unavail:"Sabouna AI service is currently unavailable. Project/data questions still work locally.",
+sabClose:"Close Sabouna AI assistant",sabOpen:"Open Sabouna AI assistant",donutLabel:"Extraction types chart",dashLabel:"Dashboard",
+chips:["What is this project?","How do I extract data?","How many rows did I extract?","What is completeness?","What is the weakest field?","How do I check robots.txt?"],
+foot:"Contact",phone:"Phone",madeBy:"Made by المبرمج مرتضى / Programmer Mortada"}};
+const t=k=>I[lang][k]||k;
+const pctSign=()=>lang==="ar"?"٪":"%";
+const SAMPLE=`<!-- SAMPLE DATA / بيانات نموذجية للتجربة فقط -->
+<div class="product" data-testid="product"><h2 class="title">Wireless Mouse</h2><span class="price">$24.99</span><a class="link" href="/p/mouse">View</a></div>
+<div class="product" data-testid="product"><h2 class="title">Mechanical Keyboard</h2><span class="price">$79.50</span><a class="link" href="/p/keyboard">View</a></div>
+<div class="product" data-testid="product"><h2 class="title">USB-C Hub</h2><span class="price"></span><a class="link" href="/p/hub">View</a></div>
+<div class="product" data-testid="product"><h2 class="title">Wireless Mouse</h2><span class="price">$24.99</span><a class="link" href="/p/mouse">View</a></div>`;
+let fields=[
+{name:"title",selector:".title",type:"text",attr:"",regex:""},
+{name:"price",selector:".price",type:"text",attr:"",regex:"[^0-9.]"},
+{name:"link",selector:"a.link",type:"attr",attr:"href",regex:""}];
+let rows=[],snapshot=null,snapshotRow=null,snapshotHtml=null,isSample=false,snapshotIsSample=false;
+let codeKind="bs",pageUrls=[],sabHistory=[];
+const msgStore={},logStore=[];
+function logEv(ar,en){logStore.unshift({time:new Date().toLocaleTimeString(),ar,en});if(logStore.length>50)logStore.length=50;renderLog();}
+function renderLog(){$("log").innerHTML=logStore.map(e=>"<li>"+esc(e.time)+" — "+esc(lang==="ar"?e.ar:e.en)+"</li>").join("");}
+function show(id,ar,en,cls){msgStore[id]={ar,en,cls};renderMsg(id);}
+function renderMsg(id){const m=msgStore[id],e=$(id);if(!m||!e)return;e.textContent=lang==="ar"?m.ar:m.en;e.className="msg show "+m.cls;}
+function clearMsg(id){delete msgStore[id];const e=$(id);if(e){e.textContent="";e.className="msg";}}
+function debounce(fn,ms){let h;return(...a)=>{clearTimeout(h);h=setTimeout(()=>fn(...a),ms);};}
+const delayVal=()=>{const v=$("pDelay").value.trim();if(v==="")return 1;const n=Number(v);return Number.isFinite(n)?Math.max(0,n):1;};
+
+// ---- selector robustness (heuristic estimate) ----
+function splitAlternatives(sel){
+ const parts=[];let cur="",depth=0,quote=null;
+ for(const ch of sel){
+  if(quote){cur+=ch;if(ch===quote)quote=null;continue;}
+  if(ch==='"'||ch==="'"){quote=ch;cur+=ch;continue;}
+  if(ch==="[")depth++;if(ch==="]")depth--;
+  if(ch===","&&depth===0){parts.push(cur);cur="";}else cur+=ch;
+ }
+ parts.push(cur);return parts.map(s=>s.trim()).filter(Boolean);
+}
+function scoreAlternative(alt){
+ // Strip attribute values so [href='#top'] earns no #id credit and
+ // .data-testid-foo is not mistaken for a data-testid attribute.
+ const attrNames=[...alt.matchAll(/\[\s*([A-Za-z_][\w-]*)/g)].map(m=>m[1].toLowerCase());
+ const stripped=alt.replace(/\[[^\]]*\]/g,"[]");
+ let score=60;const reasons=[];
+ if(/#[\w-]+/.test(stripped)){score+=25;reasons.push(t("rId"));}
+ if(attrNames.some(a=>["data-testid","data-test","data-cy"].includes(a))){score+=25;reasons.push(t("rTestid"));}
+ else if(attrNames.some(a=>["id","name"].includes(a))){score+=12;reasons.push(t("rAttr"));}
+ if(attrNames.some(a=>["style","onclick"].includes(a))){score-=15;reasons.push(t("rUnstable"));}
+ const classes=(stripped.match(/\.[\w-]+/g)||[]).length;
+ if(classes>=1&&classes<=2){score+=12;reasons.push(t("rClass"));}
+ if(classes>3){score-=12;reasons.push(t("rMany"));}
+ if(/:nth-[a-z-]+\s*\(/.test(stripped)){score-=30;reasons.push(t("rNth"));}
+ // Combinator segments outside brackets (+ and ~ count as combinators).
+ const segments=stripped.split(/\s*[>+~]\s*|\s+/).filter(Boolean);
+ if(segments.length>3){score-=18;reasons.push(t("rDeep"));}
+ if(/^[a-z]+$/i.test(alt.trim())){score-=25;reasons.push(t("rGeneric"));}
+ if(alt.trim()==="*"||/(^|[\s>+~])\*($|[\s>+~])/.test(alt.trim())){score-=35;reasons.push(t("rStar"));}
+ score=Math.max(0,Math.min(100,score));
+ if(!reasons.length)reasons.push(t("rOk"));
+ return{score,reasons};
+}
+function robustness(sel){
+ const s=String(sel??"").trim();
+ if(!s)return{score:0,reasons:[t("rInvalid")],invalid:true};
+ try{document.querySelector(s);}catch(e){return{score:0,reasons:[t("rInvalid")],invalid:true};}
+ const scored=splitAlternatives(s).map(scoreAlternative);
+ if(!scored.length)return{score:0,reasons:[t("rInvalid")],invalid:true};
+ return scored.reduce((a,b)=>b.score<a.score?b:a); // weakest alternative governs
+}
+function robustnessAll(){
+ const list=fields.map(f=>({label:f.name,sel:f.selector,...robustness(f.selector)}));
+ const rowSel=$("rowSel").value.trim();
+ if(rowSel)list.unshift({label:t("rRow"),sel:rowSel,...robustness(rowSel)});
+ return list;
+}
+// ---- metrics (extracted-data metrics use the extraction snapshot) ----
+let elemCache={html:null,count:0,size:0};
+function htmlStats(){
+ const html=$("htmlIn").value;
+ if(elemCache.html===html)return elemCache;
+ let count=0;
+ if(html.trim()){try{count=new DOMParser().parseFromString(html,"text/html").querySelectorAll("*").length;}catch(e){count=0;}}
+ elemCache={html,count,size:new Blob([html]).size};
+ return elemCache;
+}
+function dataFields(){return snapshot||fields;}
+function metrics(){
+ const df=dataFields();
+ const total=rows.length*df.length;
+ const empty=rows.reduce((a,r)=>a+df.filter(f=>!String(r[f.name]??"").trim()).length,0);
+ const complete=total?((total-empty)/total*100).toFixed(1):"0.0";
+ const seen=new Set();let dup=0;
+ if(df.length)rows.forEach(r=>{const h=JSON.stringify(df.map(f=>r[f.name]??""));if(seen.has(h))dup++;else seen.add(h);});
+ const lens=rows.flatMap(r=>df.map(f=>String(r[f.name]??"").length));
+ const avg=lens.length?(lens.reduce((a,b)=>a+b,0)/lens.length).toFixed(1):"0.0";
+ const all=robustnessAll();
+ const robust=all.length?Math.round(all.reduce((a,x)=>a+x.score,0)/all.length):0;
+ const hs=htmlStats();
+ return{rows:rows.length,fields:snapshot?snapshot.length:fields.length,complete,empty,dup,avg,robust,size:hs.size,elems:hs.count,total};
+}
+const rafIds=new WeakMap();
+function countUp(el,val,suffix){
+ const prev=rafIds.get(el);if(prev)cancelAnimationFrame(prev);
+ const target=parseFloat(val)||0;const dec=String(val).includes(".")?1:0;const t0=performance.now();
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=val+(suffix||"");return;}
+ function step(now){const p=Math.min(1,(now-t0)/700);el.textContent=(target*p).toFixed(dec)+(suffix||"");
+  if(p<1)rafIds.set(el,requestAnimationFrame(step));else{el.textContent=val+(suffix||"");rafIds.delete(el);}}
+ rafIds.set(el,requestAnimationFrame(step));
+}
+function normField(f){return{name:String(f.name??"").trim(),selector:String(f.selector??"").trim(),type:f.type,attr:String(f.attr??"").trim(),regex:f.regex||""};}
+function isStale(){
+ if(!snapshot)return false;
+ return JSON.stringify(fields.map(normField))!==JSON.stringify(snapshot.map(normField))
+  ||$("rowSel").value.trim()!==String(snapshotRow??"").trim()||$("htmlIn").value!==snapshotHtml;
+}
+function renderDash(){
+ const m=metrics();
+ const items=[[m.rows,t("mRows")],[m.fields,t("mFields")],[m.complete,t("mComplete")],[m.empty,t("mEmpty")],[m.dup,t("mDup")],[m.avg,t("mAvg")],[m.robust,t("mRobust")],[m.size+"B/"+m.elems,t("mSize")]];
+ $("metrics").innerHTML=items.map((it,i)=>'<div class="metric"><b id="mv'+i+'">0</b><span>'+esc(it[1])+'</span></div>').join("");
+ items.forEach((it,i)=>{if(i===7)$("mv7").textContent=it[0];else countUp($("mv"+i),it[0],i===2?pctSign():"");});
+ const df=dataFields();
+ $("bars").innerHTML=df.map(f=>{
+   const filled=rows.filter(r=>String(r[f.name]??"").trim()).length;
+   const pct=rows.length?(filled/rows.length*100):0;
+   return '<div class="barRow"><span title="'+esc(f.name)+'">'+esc(f.name)+'</span><div class="bar"><i data-w="'+pct.toFixed(1)+'"></i></div><b>'+pct.toFixed(1)+pctSign()+'</b></div>';
+ }).join("")||'<p class="sub">'+esc(t("noData"))+'</p>';
+ requestAnimationFrame(()=>document.querySelectorAll(".bar i").forEach(b=>b.style.width=b.dataset.w+"%"));
+ const types=["text","attr","html"],colors=["#22d3ee","#a78bfa","#34d399"],labels=[t("tText"),t("tAttr"),t("tHtml")];
+ const counts=types.map(x=>df.filter(f=>f.type===x).length);const tot=counts.reduce((a,b)=>a+b,0)||1;
+ let off=25,svg='<circle cx="75" cy="75" r="58" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="22"/>';
+ counts.forEach((c,i)=>{const pct=c/tot*100;if(pct>0){svg+='<circle cx="75" cy="75" r="58" fill="none" stroke="'+colors[i]+'" stroke-width="22" stroke-dasharray="'+pct+' '+(100-pct)+'" stroke-dashoffset="'+off+'" pathLength="100" transform="rotate(-90 75 75)" style="transition:stroke-dasharray .8s"/>';}off-=pct;});
+ svg+='<text x="75" y="82" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">'+df.length+'</text>';
+ $("donut").innerHTML=svg;
+ $("donut").setAttribute("aria-label",t("donutLabel")+": "+labels.map((l,i)=>l+" "+counts[i]).join(", "));
+ $("donutLegend").innerHTML=labels.map((l,i)=>'<div><span class="pill" style="border-color:'+colors[i]+'">'+esc(l)+': '+counts[i]+'</span></div>').join("");
+ const rowSel=$("rowSel").value.trim();
+ let robHtml="";
+ if(!rowSel)robHtml+='<div class="field"><b>'+esc(t("rRow"))+'</b> — <span class="sub">'+esc(t("rBody"))+'</span></div>';
+ robHtml+=robustnessAll().map(x=>{
+   const col=x.score>=75?"var(--ok)":x.score>=45?"var(--warn)":"var(--bad)";
+   return '<div class="field"><b>'+esc(x.label)+'</b> <code dir="ltr">'+esc(x.sel)+'</code> — <span class="score" style="color:'+col+'">'+x.score+'/100</span><div class="sub">'+esc(x.reasons.join(" · "))+'</div></div>';
+ }).join("");
+ $("robustBox").innerHTML=robHtml;
+ document.querySelectorAll(".sampleBadge").forEach(b=>{b.textContent=t("sampleBadge");b.classList.toggle("show",snapshotIsSample&&!!snapshot);});
+ const stale=isStale()&&rows.length>0;
+ const sn=$("staleNote");
+ if(stale){sn.textContent=lang==="ar"?"⚠️ تغيّرت الحقول/المحدد/HTML بعد الاستخراج: الجدول والتصدير يعرضان لقطة الاستخراج السابقة. أعد الاستخراج للتحديث.":"⚠️ Fields/selector/HTML changed after extraction: table and export show the previous extraction snapshot. Re-extract to update.";sn.className="msg show warnm";}
+ else{sn.textContent="";sn.className="msg";}
+}
+const renderDashSoon=debounce(()=>{renderDash();renderCode();},150);
+function renderFields(){
+ $("fieldsBox").innerHTML="";
+ fields.forEach((f,i)=>{
+  const d=document.createElement("div");d.className="field";
+  const id=k=>"fld"+i+"-"+k;
+  d.innerHTML='<div class="row"><div><label for="'+id("name")+'">'+esc(t("fName"))+'</label><input id="'+id("name")+'" data-k="name" dir="ltr"></div>'+
+  '<div><label for="'+id("selector")+'">'+esc(t("fSel"))+'</label><input id="'+id("selector")+'" data-k="selector" dir="ltr"></div>'+
+  '<div><label for="'+id("type")+'">'+esc(t("fType"))+'</label><select id="'+id("type")+'" data-k="type"><option value="text">'+esc(t("tText"))+'</option><option value="attr">'+esc(t("tAttr"))+'</option><option value="html">'+esc(t("tHtml"))+'</option></select></div></div>'+
+  '<div class="row"><div><label for="'+id("attr")+'">'+esc(t("fAttr"))+'</label><input id="'+id("attr")+'" data-k="attr" dir="ltr" placeholder="href"></div>'+
+  '<div><label for="'+id("regex")+'">'+esc(t("fRegex"))+'</label><input id="'+id("regex")+'" data-k="regex" dir="ltr" placeholder="[^0-9.]"></div>'+
+  '<button type="button" class="ghost shrink" data-del style="margin-top:18px">'+esc(t("del"))+'</button></div>';
+  d.querySelectorAll("[data-k]").forEach(inp=>{inp.value=f[inp.dataset.k]||"";
+    inp.addEventListener("input",()=>{fields[i][inp.dataset.k]=inp.value;renderDashSoon();});
+    inp.addEventListener("change",()=>{fields[i][inp.dataset.k]=inp.value;renderDash();renderCode();});});
+  d.querySelector("[data-del]").addEventListener("click",()=>{fields.splice(i,1);logEv("حُذف حقل","Field deleted");renderFields();renderDash();renderCode();});
+  $("fieldsBox").appendChild(d);
+ });
+}
+function renderTable(){
+ const tbl=$("tbl"),df=dataFields();
+ if(!rows.length){tbl.innerHTML="<caption>"+esc(t("results"))+"</caption><tr><td>"+esc(t("noData"))+"</td></tr>";$("showingNote").textContent="";return;}
+ const cap=300,shown=rows.slice(0,cap);
+ let h="<caption>"+esc(t("results"))+"</caption><thead><tr><th scope=\"col\">#</th>"+df.map(f=>'<th scope="col">'+esc(f.name)+"</th>").join("")+"</tr></thead><tbody>";
+ shown.forEach((r,i)=>{h+="<tr><td>"+(i+1)+"</td>"+df.map(f=>"<td>"+esc(r[f.name]??"")+"</td>").join("")+"</tr>";});
+ tbl.innerHTML=h+"</tbody>";
+ $("showingNote").textContent=rows.length>cap
+  ?(lang==="ar"?("عرض "+cap+" من "+rows.length+" صفاً (التصدير يشمل الكل)."):("Showing "+cap+" of "+rows.length+" rows (export includes all)."))
+  :(lang==="ar"?("عرض كل الصفوف: "+rows.length):("Showing all "+rows.length+" rows."));
+}
+
+// ---- extraction ----
+function failExtract(ar,en){
+ rows=[];snapshot=null;snapshotRow=null;snapshotHtml=null;snapshotIsSample=false;
+ show("extMsg",ar,en,"err");renderTable();renderDash();
+}
+function validateFields(){
+ if(!fields.length)return{ar:"لا توجد حقول — أضف حقلاً واحداً على الأقل قبل الاستخراج.",en:"No fields — add at least one field before extracting."};
+ const seen=new Set();
+ for(const f of fields){
+  const name=String(f.name??"").trim();
+  if(!name)return{ar:"اسم حقل فارغ — سمِّ كل حقل.",en:"Empty field name — name every field."};
+  if(name==="__proto__")return{ar:"اسم الحقل __proto__ غير مسموح.",en:"Field name __proto__ is not allowed."};
+  if(seen.has(name))return{ar:"اسم حقل مكرر: "+name,en:"Duplicate field name: "+name};
+  seen.add(name);
+  if(!String(f.selector??"").trim())return{ar:"محدد CSS فارغ للحقل: "+name,en:"Empty CSS selector for field: "+name};
+  try{document.querySelector(f.selector);}catch(e){return{ar:"محدد CSS غير صالح للحقل "+name+": "+f.selector,en:"Invalid CSS selector for field "+name+": "+f.selector};}
+  if(f.type==="attr"&&!String(f.attr??"").trim())return{ar:"اسم السمة فارغ للحقل: "+name,en:"Empty attribute name for field: "+name};
+  if(f.regex){try{new RegExp(f.regex);}catch(e){return{ar:"Regex غير صالح للحقل "+name+": "+e.message,en:"Invalid regex for field "+name+": "+e.message};}}
+ }
+ return null;
+}
+function extract(){
+ const html=$("htmlIn").value;
+ if(!html.trim()){failExtract("الصق HTML أولاً أو حمّل النموذج التجريبي.","Paste HTML first or load the sample.");logEv("استخراج فاشل: لا HTML","Extract failed: no HTML");return;}
+ const verr=validateFields();
+ if(verr){failExtract(verr.ar,verr.en);logEv("استخراج فاشل: تحقق الحقول","Extract failed: field validation");return;}
+ const doc=new DOMParser().parseFromString(html,"text/html");
+ const rowSel=$("rowSel").value.trim();
+ let rowNodes;
+ try{rowNodes=rowSel?[...doc.querySelectorAll(rowSel)]:(doc.body?[doc.body]:[]);}
+ catch(e){failExtract("محدد CSS غير صالح للصف: "+rowSel,"Invalid CSS row selector: "+rowSel);logEv("خطأ محدد الصف","Row selector error");return;}
+ const compiled=fields.map(f=>f.regex?new RegExp(f.regex):null);
+ const cleanFields=fields.map(normField);
+ rows=rowNodes.map(node=>{
+  const r=Object.create(null);
+  cleanFields.forEach((f,i)=>{
+   let el=null;
+   try{el=(node.matches&&node.matches(f.selector))?node:node.querySelector(f.selector);}catch(e){el=null;}
+   let v="";
+   if(el)v=f.type==="attr"?(el.getAttribute(f.attr)||""):f.type==="html"?el.innerHTML:el.textContent.replace(/\s+/g," ").trim();
+   const rx=compiled[i];
+   if(rx&&v){const m=v.match(rx);if(m&&m[1]!==undefined)v=m[1];else v=v.replace(new RegExp(f.regex,"g"),"");}
+   r[f.name]=v.trim();
+  });
+  return r;
+ });
+ snapshot=cleanFields;snapshotRow=rowSel;snapshotHtml=html;snapshotIsSample=isSample;
+ const bodyNote=rowSel?"":(lang==="ar"?" (محدد الصف فارغ: استُخدم جسم الصفحة كصف واحد)":" (row selector empty: page body used as a single row)");
+ const bodyNoteAr=rowSel?"":" (محدد الصف فارغ: استُخدم جسم الصفحة كصف واحد)";
+ const bodyNoteEn=rowSel?"":" (row selector empty: page body used as a single row)";
+ if(!rows.length){
+  show("extMsg","لم يطابق أي صف — تحقق من محدد الصف: "+rowSel+bodyNoteAr,"Nothing matched — check the row selector: "+rowSel+bodyNoteEn,"warnm");
+  logEv("استخراج: صفر صفوف","Extract: zero rows matched");
+ }else{
+  show("extMsg","تم استخراج "+rows.length+" صفاً حقيقياً."+bodyNoteAr,"Extracted "+rows.length+" real rows."+bodyNoteEn,"okm");
+  logEv("استُخرج "+rows.length+" صف","Extracted "+rows.length+" rows");
+ }
+ renderTable();renderDash();renderCode();
+}
+// ---- export / config ----
+function exportRows(){
+ const df=dataFields();
+ if(!$("dedupe").checked)return rows;
+ const seen=new Set();return rows.filter(r=>{const h=JSON.stringify(df.map(f=>r[f.name]??""));if(seen.has(h))return false;seen.add(h);return true;});
+}
+function download(name,content,type){
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type:type||"text/plain;charset=utf-8"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function csvCell(v){
+ v=String(v??"");
+ if(/^[=+\-@\t\r]/.test(v))v="'"+v; // formula-injection guard
+ return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
+}
+function config(){return{rowSelector:$("rowSel").value,fields:fields.map(f=>({...f})),url:$("urlIn").value,delay:delayVal()};}
+function normalizeConfig(c){
+ const bad={ar:"إعدادات غير صالحة — لم يتغير شيء.",en:"Invalid config — nothing was changed."};
+ const fail=()=>{const e=new Error("invalid-config");e.bilingual=bad;throw e;};
+ if(!c||typeof c!=="object"||Array.isArray(c))fail();
+ if(!Array.isArray(c.fields)||c.fields.length>50)fail();
+ const seen=new Set();const cleanFields=c.fields.map(f=>{
+  if(!f||typeof f!=="object"||Array.isArray(f))fail();
+  const name=f.name,selector=f.selector,type=f.type===undefined?"text":f.type;
+  const attr=f.attr===undefined?"":f.attr,regex=f.regex===undefined?"":f.regex;
+  if(typeof name!=="string"||!name.trim()||name.trim()==="__proto__"||seen.has(name.trim()))fail();
+  seen.add(name.trim());
+  if(typeof selector!=="string"||!selector.trim())fail();
+  try{document.querySelector(selector);}catch(e){fail();}
+  if(!["text","attr","html"].includes(type))fail();
+  if(typeof attr!=="string"||typeof regex!=="string")fail();
+  if(type==="attr"&&!attr.trim())fail();
+  if(regex){try{new RegExp(regex);}catch(e){fail();}}
+  return{name:name.trim(),selector,type,attr,regex};
+ });
+ const rowSelector=c.rowSelector===undefined?"":c.rowSelector;
+ const url=c.url===undefined?"":c.url;
+ const delay=c.delay===undefined?1:c.delay;
+ if(typeof rowSelector!=="string"||typeof url!=="string")fail();
+ if(rowSelector.trim()){try{document.querySelector(rowSelector);}catch(e){fail();}}
+ if(typeof delay!=="number"||!Number.isFinite(delay)||delay<0)fail();
+ return{rowSelector,fields:cleanFields,url,delay};
+}
+function applyConfig(c){
+ const clean=normalizeConfig(c); // validate fully before mutating any state
+ $("rowSel").value=clean.rowSelector;fields=clean.fields;$("urlIn").value=clean.url;$("pDelay").value=clean.delay;
+ renderFields();renderDash();renderCode();
+}
+async function copyText(text,msgId){
+ if(!text){show(msgId,"لا شيء لنسخه.","Nothing to copy.","warnm");return false;}
+ try{await navigator.clipboard.writeText(text);}
+ catch(e){
+  try{
+   const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+   document.body.appendChild(ta);ta.select();
+   const ok=document.execCommand("copy");ta.remove();
+   if(!ok)throw new Error("copy failed");
+  }catch(e2){show(msgId,"تعذّر النسخ التلقائي — حدّد النص وانسخه يدوياً.","Automatic copy failed — select the text and copy it manually.","err");return false;}
+ }
+ show(msgId,"تم النسخ.","Copied.","okm");return true;
+}
+function sampleExportNote(){
+ return (snapshotIsSample&&snapshot)?{ar:" تنبيه: هذه بيانات نموذجية SAMPLE.",en:" Note: this is SAMPLE data."}:{ar:"",en:""};
+}
+
+// ---- robots.txt (same semantics as the Python CLI) ----
+function normalizeRobotsPath(raw){
+ let p=String(raw||"/").trim()||"/";
+ try{const u=new URL(p);if(u.protocol==="http:"||u.protocol==="https:")p=(u.pathname||"/")+u.search;}catch(e){}
+ if(!p.startsWith("/"))p="/"+p;
+ try{p=decodeURIComponent(p);}catch(e){}
+ return p;
+}
+function parseRobots(txt){
+ const groups=[];let cur=null,lastWasUa=false,blankSince=false;
+ txt.split(/\r?\n/).forEach(line=>{
+  const clean=line.split("#")[0].trim();
+  if(!clean){blankSince=true;return;}
+  const idx=clean.indexOf(":");if(idx<0){lastWasUa=false;return;}
+  const k=clean.slice(0,idx).trim().toLowerCase(),v=clean.slice(idx+1).trim();
+  if(k==="user-agent"){
+   if(!cur||!lastWasUa||blankSince){cur={agents:[],rules:[],delay:null,invalidDelay:false};groups.push(cur);}
+   cur.agents.push(v.toLowerCase());lastWasUa=true;
+  }else{
+   lastWasUa=false;
+   if(cur&&(k==="allow"||k==="disallow")){if(v)cur.rules.push({type:k,pattern:v});}
+   else if(cur&&k==="crawl-delay"){
+    const d=Number(v);
+    if(v===""||!Number.isFinite(d)||d<0)cur.invalidDelay=true;else cur.delay=d;
+   }
+  }
+  blankSince=false;
+ });
+ const merged=new Map();
+ groups.forEach(g=>g.agents.forEach(agent=>{
+  if(!merged.has(agent))merged.set(agent,{rules:[],delay:null,invalidDelay:false});
+  const slot=merged.get(agent);
+  slot.rules.push(...g.rules);
+  if(slot.delay===null&&g.delay!==null)slot.delay=g.delay;
+  slot.invalidDelay=slot.invalidDelay||g.invalidDelay;
+ }));
+ return merged;
+}
+function robotsCheck(){
+ const merged=parseRobots($("robotsIn").value);
+ const path=normalizeRobotsPath($("robotsPath").value);
+ const ua=($("robotsUa").value.trim()||"*").toLowerCase();
+ const candidates=[...merged.keys()].filter(tok=>tok!=="*"&&tok&&ua.includes(tok));
+ const token=candidates.length?candidates.sort((a,b)=>b.length-a.length)[0]:(merged.has("*")?"*":null);
+ if(token===null){show("robotsMsg","مسموح ✅ — لا قاعدة مطابقة (مسموح افتراضياً)","Allowed ✅ — No matching rule (allowed by default)","okm");logEv("فحص robots: مسموح","robots check: allowed");return;}
+ const group=merged.get(token);
+ function matchPat(pat,p){
+  const anchored=pat.endsWith("$");let core=anchored?pat.slice(0,-1):pat;
+  try{core=decodeURIComponent(core);}catch(e){}
+  const re=new RegExp("^"+core.split("*").map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join(".*")+(anchored?"$":""));
+  return re.test(p);
+ }
+ let best=null;
+ group.rules.forEach(r=>{if(matchPat(r.pattern,path)){if(!best||r.pattern.length>best.pattern.length||(r.pattern.length===best.pattern.length&&r.type==="allow"))best=r;}});
+ const allowed=!best||best.type==="allow";
+ const ruleAr=best?("القاعدة المطابقة: "+(best.type==="allow"?"Allow":"Disallow")+": "+best.pattern):"لا قاعدة مطابقة (مسموح افتراضياً)";
+ const ruleEn=best?("Matched rule: "+(best.type==="allow"?"Allow":"Disallow")+": "+best.pattern):"No matching rule (allowed by default)";
+ const delayAr=group.delay!==null?" · Crawl-delay: "+group.delay+"s":"";
+ const invAr=group.invalidDelay?" · تنبيه: Crawl-delay غير صالح/سالب تم تجاهله":"";
+ const invEn=group.invalidDelay?" · Note: invalid/negative Crawl-delay ignored":"";
+ show("robotsMsg",(allowed?"مسموح ✅":"محظور ⛔")+" — "+ruleAr+delayAr+invAr,(allowed?"Allowed ✅":"Blocked ⛔")+" — "+ruleEn+delayAr+invEn,allowed?"okm":"err");
+ logEv("فحص robots: "+(allowed?"مسموح":"محظور"),"robots check: "+(allowed?"allowed":"blocked"));
+}
+// ---- pagination ----
+function paginationParams(){
+ const pat=$("pagePattern").value.trim();
+ const start=$("pStart").valueAsNumber,end=$("pEnd").valueAsNumber,step=$("pStep").valueAsNumber;
+ const delay=delayVal();
+ const ints=[start,end,step].every(n=>Number.isSafeInteger(n));
+ if(!pat.includes("{page}")||!ints||step<=0||end<start||start<0)return{error:"bad"};
+ if(!/^(https?:\/\/|\/)/i.test(pat))return{error:"url"};
+ const count=Math.floor((end-start)/step)+1;
+ if(count>5000)return{error:"cap",count};
+ return{pat,start,end,step,delay,count};
+}
+function genPages(){
+ const p=paginationParams();
+ if(p.error){
+  pageUrls=[];$("pageOut").textContent="";
+  if(p.error==="cap")show("pageMsg","عدد الروابط يتجاوز الحد 5000 — قلّل النطاق.","URL count exceeds the 5000 cap — reduce the range.","err");
+  else if(p.error==="url")show("pageMsg","النمط يجب أن يبدو رابطاً يبدأ بـ http:// أو https:// أو /.","Pattern must look like a URL starting with http://, https:// or /.","err");
+  else show("pageMsg","أدخل نمطاً فيه {page} وأعداداً صحيحة (البداية ≥ 0، النهاية ≥ البداية، الخطوة > 0).","Enter a pattern containing {page} and whole numbers (start ≥ 0, end ≥ start, step > 0).","err");
+  return false;
+ }
+ pageUrls=[];for(let pg=p.start;pg<=p.end;pg+=p.step)pageUrls.push(p.pat.replaceAll("{page}",String(pg)));
+ $("pageOut").textContent=pageUrls.join("\n");
+ const est=((pageUrls.length-1)*p.delay).toFixed(1);
+ show("pageMsg","طلبات مقدّرة: "+pageUrls.length+" · الوقت المقدّر بين أول وآخر طلب (ثانية): "+est,"Estimated requests: "+pageUrls.length+" · Estimated time first-to-last request (sec): "+est,"okm");
+ logEv("وُلّدت "+pageUrls.length+" روابط صفحات","Generated "+pageUrls.length+" page URLs");
+ return true;
+}
+function invalidatePages(){pageUrls=[];$("pageOut").textContent="";clearMsg("pageMsg");}
+
+// ---- code generation ----
+function pyStr(s){return JSON.stringify(String(s??""));}
+function genCode(){
+ const url=$("urlIn").value.trim();
+ const rowSel=$("rowSel").value.trim();
+ const delay=delayVal();
+ const dedupe=$("dedupe").checked;
+ const pg=paginationParams();
+ const paginated=!pg.error;
+ const codeFields=fields.map(normField);
+ const fList=codeFields.map(f=>"    ("+[f.name,f.selector,f.type,f.attr||"",f.regex||""].map(pyStr).join(", ")+"),").join("\n");
+ const fieldsJson=JSON.stringify(codeFields);
+ const urlLines=paginated
+  ?["PAGE_PATTERN = "+pyStr(pg.pat),"URLS = [PAGE_PATTERN.replace(\"{page}\", str(p)) for p in range("+pg.start+", "+(pg.end+1)+", "+pg.step+")]  # pagination planner values"]
+  :(url?["URLS = ["+pyStr(url)+"]"]:["# TODO: set your page URL (or a valid pagination pattern) before running","URLS = [\"TODO: put your page URL here\"]"]);
+ const rowLine=rowSel?"ROW_SELECTOR = "+pyStr(rowSel):"# TODO: row selector was empty in the studio; empty = whole page body as one row\nROW_SELECTOR = \"\"";
+ const cleanFn=[
+  "def clean(value, pattern):",
+  "    # Regex cleanup: capture group 1 if it matched, else remove all matches.",
+  "    if not pattern:",
+  "        return value",
+  "    m = re.search(pattern, value)",
+  "    if m and m.groups() and m.group(1) is not None:",
+  "        return m.group(1)",
+  "    return re.sub(pattern, \"\", value)"];
+ if(codeKind==="bs")return [
+  "# Python Web Scraping Studio — Programmer Mortada / المبرمج مرتضى",
+  "# pip install requests beautifulsoup4",
+  "# Respect robots.txt, Terms of Service, and rate limits.",
+  "import csv, re, time, requests",
+  "from bs4 import BeautifulSoup","",
+  ...urlLines,rowLine,
+  "FIELDS = [",fList,"]  # (name, selector, type, attr, regex)",
+  "DELAY = "+delay+"  # seconds between requests","",
+  ...cleanFn,"",
+  "def matches_self(item, selector):",
+  "    try:",
+  "        return item.matches(selector)",
+  "    except Exception:",
+  "        return False","",
+  "rows = []",
+  ...(dedupe?["seen = set()  # dedupe on (studio checkbox)"]:[]),
+  "for i, url in enumerate(URLS):",
+  "    if i:",
+  "        time.sleep(DELAY)",
+  "    resp = requests.get(url, headers={\"User-Agent\": \"PythonWebScrapingStudio/1.0\"}, timeout=30)",
+  "    resp.raise_for_status()",
+  "    soup = BeautifulSoup(resp.text, \"html.parser\")",
+  "    items = soup.select(ROW_SELECTOR) if ROW_SELECTOR else [soup.body or soup]",
+  "    for item in items:",
+  "        row = {}",
+  "        for name, selector, kind, attr, regex in FIELDS:",
+  "            el = item if matches_self(item, selector) else item.select_one(selector)",
+  "            if el is None:",
+  "                value = \"\"",
+  "            elif kind == \"attr\":",
+  "                raw = el.get(attr, \"\")",
+  "                value = \" \".join(raw) if isinstance(raw, list) else str(raw)",
+  "            elif kind == \"html\":",
+  "                value = el.decode_contents()  # innerHTML",
+  "            else:",
+  "                value = el.get_text(\" \", strip=True)",
+  "            row[name] = clean(value, regex).strip()",
+  ...(dedupe?["        key = tuple(row[f[0]] for f in FIELDS)",
+             "        if key in seen:",
+             "            continue",
+             "        seen.add(key)"]:[]),
+  "        rows.append(row)","",
+  "with open(\"output.csv\", \"w\", newline=\"\", encoding=\"utf-8-sig\") as fh:",
+  "    writer = csv.DictWriter(fh, fieldnames=[f[0] for f in FIELDS])",
+  "    writer.writeheader()",
+  "    writer.writerows(rows)",
+  "print(f\"Wrote {len(rows)} rows to output.csv\")",""].join("\n");
+ if(codeKind==="scrapy")return [
+  "# Python Web Scraping Studio — Programmer Mortada / المبرمج مرتضى",
+  "# pip install scrapy  |  scrapy runspider spider.py -o output.csv",
+  "# Respect robots.txt (ROBOTSTXT_OBEY=True), Terms of Service, and rate limits.",
+  "import re",
+  "import scrapy","",
+  ...urlLines,rowLine,
+  "FIELDS = [",fList,"]  # (name, selector, type, attr, regex)","",
+  ...cleanFn,"",
+  "class StudioSpider(scrapy.Spider):",
+  "    name = \"studio_spider\"",
+  "    start_urls = URLS  # from the pagination pattern / URL above",
+  "    custom_settings = {\"ROBOTSTXT_OBEY\": True, \"DOWNLOAD_DELAY\": "+delay+"}",
+  ...(dedupe?["    seen = set()  # dedupe on (studio checkbox)"]:[]),"",
+  "    def parse(self, response):",
+  "        items = response.css(ROW_SELECTOR) if ROW_SELECTOR else [response]",
+  "        for item in items:",
+  "            row = {}",
+  "            for name, selector, kind, attr, regex in FIELDS:",
+  "                value = \"\"",
+  "                # Comma groups: try each alternative in order.",
+  "                for alt in [s.strip() for s in selector.split(\",\") if s.strip()]:",
+  "                    if kind == \"attr\":",
+  "                        if not re.fullmatch(r\"[A-Za-z_][\\w-]*\", attr or \"\"):",
+  "                            value = \"\"  # invalid attribute name",
+  "                            break",
+  "                        found = item.css(alt + \"::attr(\" + attr + \")\").get(default=\"\")",
+  "                    elif kind == \"html\":",
+  "                        # Scrapy returns outer HTML here; inner HTML needs xpath node() handling.",
+  "                        found = item.css(alt).get(default=\"\")",
+  "                    else:",
+  "                        found = \" \".join(item.css(alt + \"::text\").getall()).strip()",
+  "                    if found:",
+  "                        value = found",
+  "                        break",
+  "                row[name] = clean(value, regex).strip()",
+  ...(dedupe?["            key = tuple(row[f[0]] for f in FIELDS)",
+             "            if key in self.seen:",
+             "                continue",
+             "            self.seen.add(key)"]:[]),
+  "            yield row",""].join("\n");
+ return [
+  "# Python Web Scraping Studio (stdlib) — Programmer Mortada / المبرمج مرتضى",
+  "# Uses the bundled scraper_studio.py engine (keep it next to this script).",
+  "# Respect robots.txt, Terms of Service, and rate limits.",
+  "import json, time",
+  "import scraper_studio as studio","",
+  ...urlLines,rowLine,
+  "FIELDS_JSON = "+pyStr(fieldsJson),
+  "FIELDS = studio.normalize_fields(json.loads(FIELDS_JSON))",
+  "DELAY = "+delay+"  # seconds between requests","",
+  "rows = []",
+  "for i, url in enumerate(URLS):",
+  "    verdict, info = studio.robots_check(url)",
+  "    print(info)",
+  "    if verdict is not None and not verdict[\"allowed\"]:",
+  "        print(\"Skipping (robots.txt disallows):\", url)",
+  "        continue",
+  "    delay = DELAY",
+  "    if verdict is not None and verdict[\"delay\"]:",
+  "        delay = max(delay, verdict[\"delay\"])  # honor Crawl-delay",
+  "    if i:",
+  "        time.sleep(delay)",
+  "    html_text = studio.fetch_url(url)",
+  "    root = studio.parse_html(html_text)",
+  "    rows.extend(studio.extract(root, ROW_SELECTOR, FIELDS))",
+  ...(dedupe?["rows = studio.dedupe_rows(rows, FIELDS)  # dedupe on (studio checkbox)"]:[]),"",
+  "with open(\"output.csv\", \"w\", encoding=\"utf-8\", newline=\"\") as fh:",
+  "    fh.write(studio.rows_to_csv(rows, FIELDS))  # UTF-8 BOM + formula-safe cells",
+  "print(f\"Wrote {len(rows)} rows to output.csv\")",""].join("\n");
+}
+let codeInvalid=false;
+function renderCode(){
+ const verr=validateFields();
+ if(verr){
+  codeInvalid=true;
+  $("codeOut").textContent="# ⚠️ "+verr.en+"\n# ⚠️ "+verr.ar;
+  show("codeMsg","لا يمكن توليد الكود: "+verr.ar,"Cannot generate code: "+verr.en,"err");
+  return false;
+ }
+ $("codeOut").textContent=genCode();
+ if(codeInvalid){codeInvalid=false;clearMsg("codeMsg");}
+ return true;
+}
+
+// ---- i18n ----
+function applyLang(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.title=t("title")+" — "+(lang==="ar"?"المبرمج مرتضى":"Programmer Mortada");
+ $("hTitle").textContent=t("title");$("hSub").textContent=t("sub");$("langBtn").textContent=t("langBtn");
+ document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+ $("sampleBtn").textContent=t("sample");$("fetchBtn").textContent=t("fetch");
+ $("addFieldBtn").textContent=t("addField");$("extractBtn").textContent=t("extract");
+ $("csvBtn").textContent=t("csv");$("jsonBtn").textContent=t("json");$("cfgExpBtn").textContent=t("cfgExp");
+ $("saveBtn").textContent=t("save");$("loadBtn").textContent=t("load");
+ $("robotsBtn").textContent=t("check");$("pageBtn").textContent=t("genUrls");$("pageCopyBtn").textContent=t("copyList");
+ $("codeCopyBtn").textContent=t("copy");$("codeDlBtn").textContent=t("dl");
+ $("sabIn").placeholder=t("askPh");$("sabSend").textContent=t("send");
+ $("sabInLabel").textContent=t("askPh");
+ $("sabClose").setAttribute("aria-label",t("sabClose"));
+ $("sabBall").setAttribute("aria-label",t("sabOpen"));
+ $("sabPanel").setAttribute("aria-label","صابونة AI");
+ $("dashCard").setAttribute("aria-label",t("dashLabel"));
+ $("foot").innerHTML='<div><b>'+esc(t("foot"))+':</b> Instagram <a href="https://instagram.com/hd34" target="_blank" rel="noopener">@hd34</a> · '+esc(t("phone"))+' <a href="tel:+17633422732" dir="ltr">+17633422732</a> · '+esc(t("phone"))+' <a href="tel:+447576061496" dir="ltr">+447576061496</a></div><div>'+esc(t("madeBy"))+'</div>';
+ Object.keys(msgStore).forEach(renderMsg);renderLog();
+ renderFields();renderTable();renderDash();renderCode();renderChips();
+}
+function renderChips(){
+ $("sabChips").innerHTML="";
+ t("chips").forEach(c=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=c;b.addEventListener("click",()=>askSab(c));$("sabChips").appendChild(b);});
+}
+// ---- events ----
+$("langBtn").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";applyLang();logEv("بُدّلت اللغة","Language switched");});
+$("sampleBtn").addEventListener("click",()=>{$("htmlIn").value=SAMPLE;isSample=true;show("srcMsg","تم تحميل النموذج التجريبي المُعلَّم (بيانات نموذجية للتجربة فقط).","Labeled sample loaded (demo data for trying the tool only).","warnm");logEv("حُمّل النموذج التجريبي","Sample loaded");extract();});
+const MAX_FILE=5*1024*1024;
+function readFileGuarded(input,msgId,onText){
+ const f=input.files&&input.files[0];input.value=""; // reset so same file can be re-picked
+ if(!f)return;
+ if(f.size>MAX_FILE){show(msgId,"الملف أكبر من حد 5MB.","File is larger than the 5 MB cap.","err");return;}
+ f.text().then(txt=>onText(txt,f)).catch(()=>show(msgId,"تعذّرت قراءة الملف.","Could not read the file.","err"));
+}
+$("fileIn").addEventListener("change",e=>readFileGuarded(e.target,"srcMsg",(txt,f)=>{
+ $("htmlIn").value=txt;isSample=false;
+ show("srcMsg","تم تحميل الملف: "+f.name,"File loaded: "+f.name,"okm");
+ logEv("حُمّل ملف HTML","HTML file loaded");renderDash();
+}));
+$("htmlIn").addEventListener("input",()=>{isSample=false;renderDashSoon();});
+$("fetchBtn").addEventListener("click",async()=>{
+ const raw=$("urlIn").value.trim();
+ if(!raw){show("srcMsg","أدخل رابطاً أولاً.","Enter a URL first.","warnm");return;}
+ let u;try{u=new URL(raw);}catch(e){show("srcMsg","رابط غير صالح.","Invalid URL.","err");return;}
+ if(u.protocol!=="http:"&&u.protocol!=="https:"){show("srcMsg","يُسمح فقط بروابط http/https.","Only http/https URLs are allowed.","err");return;}
+ show("srcMsg","جارٍ محاولة الجلب… (مهلة 15 ثانية)","Trying to fetch… (15s timeout)","warnm");
+ const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),15000);
+ try{
+  const r=await fetch(u.href,{signal:ctrl.signal});
+  if(!r.ok){show("srcMsg","ردّ الخادم بخطأ HTTP "+r.status+".","Server responded with HTTP "+r.status+".","err");logEv("فشل الجلب HTTP "+r.status,"Fetch failed HTTP "+r.status);return;}
+  const blob=await r.blob();
+  if(blob.size>MAX_FILE){show("srcMsg","الاستجابة أكبر من حد 5MB — رُفضت.","Response larger than the 5 MB cap — refused.","err");return;}
+  $("htmlIn").value=await blob.text();isSample=false;
+  show("srcMsg","تم جلب HTML بنجاح من الرابط.","HTML fetched successfully from the URL.","okm");
+  logEv("جُلب HTML من رابط","Fetched HTML from URL");renderDash();
+ }catch(e){
+  if(e.name==="AbortError"){show("srcMsg","انتهت مهلة الجلب (15 ثانية).","Fetch timed out (15 seconds).","err");logEv("انتهت مهلة الجلب","Fetch timed out");}
+  else{show("srcMsg","تعذّر الجلب من المتصفح — غالباً بسبب CORS: الموقع لم يسمح بالقراءة من نطاق آخر. هذا حدّ حقيقي للمتصفح وليس نجاحاً مزيفاً. الصق HTML يدوياً أو استخدم أداة بايثون scraper_studio.py المرفقة.","Browser fetch failed — usually CORS: the site does not allow reading from another origin. This is a real browser limit, not faked success. Paste the HTML manually or use the bundled scraper_studio.py CLI.","err");logEv("فشل الجلب (CORS غالباً)","Fetch failed (likely CORS)");}
+ }finally{clearTimeout(timer);}
+});
+$("addFieldBtn").addEventListener("click",()=>{
+ let n=fields.length+1;const names=new Set(fields.map(f=>f.name));
+ while(names.has("field"+n))n++;
+ fields.push({name:"field"+n,selector:".item",type:"text",attr:"",regex:""});
+ renderFields();renderDash();renderCode();logEv("أُضيف حقل","Field added");
+});
+$("extractBtn").addEventListener("click",extract);
+$("rowSel").addEventListener("input",debounce(()=>{renderDash();renderCode();},150));
+$("urlIn").addEventListener("input",debounce(renderCode,150));
+$("pDelay").addEventListener("input",debounce(()=>{renderCode();invalidatePages();},150));
+["pagePattern","pStart","pEnd","pStep"].forEach(id=>$(id).addEventListener("input",debounce(()=>{invalidatePages();renderCode();},150)));
+$("csvBtn").addEventListener("click",()=>{
+ const r=exportRows(),df=dataFields();
+ if(!r.length){show("resMsg","استخرج البيانات أولاً.","Extract data first.","warnm");return;}
+ const csv="\ufeff"+[df.map(f=>csvCell(f.name)).join(",")].concat(r.map(x=>df.map(f=>csvCell(x[f.name])).join(","))).join("\r\n");
+ download("scraped.csv",csv,"text/csv;charset=utf-8");
+ const note=sampleExportNote();
+ show("resMsg","تم التنزيل."+note.ar,"Downloaded."+note.en,(snapshotIsSample&&snapshot)?"warnm":"okm");
+ logEv("صُدّر CSV","CSV exported");
+});
+$("jsonBtn").addEventListener("click",()=>{
+ const r=exportRows();
+ if(!r.length){show("resMsg","استخرج البيانات أولاً.","Extract data first.","warnm");return;}
+ download("scraped.json",JSON.stringify(r,null,2),"application/json");
+ const note=sampleExportNote();
+ show("resMsg","تم التنزيل."+note.ar,"Downloaded."+note.en,(snapshotIsSample&&snapshot)?"warnm":"okm");
+ logEv("صُدّر JSON","JSON exported");
+});
+$("cfgExpBtn").addEventListener("click",()=>{download("scraping-config.json",JSON.stringify(config(),null,2),"application/json");logEv("صُدّرت الإعدادات","Config exported");});
+$("cfgIn").addEventListener("change",e=>readFileGuarded(e.target,"resMsg",txt=>{
+ try{applyConfig(JSON.parse(txt));show("resMsg","تم استيراد الإعدادات.","Config imported.","okm");logEv("استُوردت الإعدادات","Config imported");}
+ catch(err){const b=err.bilingual||{ar:"إعدادات غير صالحة — لم يتغير شيء.",en:"Invalid config — nothing was changed."};show("resMsg",b.ar,b.en,"err");}
+}));
+$("saveBtn").addEventListener("click",()=>{
+ try{localStorage.setItem("scraping-studio",JSON.stringify(config()));show("resMsg","تم الحفظ في localStorage (الإعدادات فقط، لا البيانات).","Saved to localStorage (config only, not data).","okm");logEv("حُفظت الإعدادات محلياً","Config saved locally");}
+ catch(e){show("resMsg","تعذّر الحفظ محلياً (localStorage غير متاح).","Could not save locally (localStorage unavailable).","err");}
+});
+$("loadBtn").addEventListener("click",()=>{
+ let s;try{s=localStorage.getItem("scraping-studio");}catch(e){show("resMsg","تعذّر الوصول إلى localStorage.","Could not access localStorage.","err");return;}
+ if(!s){show("resMsg","لا توجد إعدادات محفوظة.","No saved config found.","warnm");return;}
+ try{applyConfig(JSON.parse(s));show("resMsg","تم تحميل الإعدادات المحفوظة.","Saved config loaded.","okm");}
+ catch(err){const b=err.bilingual||{ar:"إعدادات محفوظة غير صالحة — لم يتغير شيء.",en:"Saved config is invalid — nothing was changed."};show("resMsg",b.ar,b.en,"err");}
+});
+$("robotsBtn").addEventListener("click",robotsCheck);
+$("pageBtn").addEventListener("click",genPages);
+$("pageCopyBtn").addEventListener("click",async()=>{if(genPages()&&pageUrls.length)await copyText(pageUrls.join("\n"),"pageMsg");});
+document.querySelectorAll(".codeTab").forEach(b=>b.addEventListener("click",()=>{
+ codeKind=b.dataset.k;
+ document.querySelectorAll(".codeTab").forEach(x=>{x.classList.toggle("ghost",x!==b);x.setAttribute("aria-pressed",x===b?"true":"false");});
+ renderCode();logEv("بُدّل نوع الكود","Code type switched");
+}));
+$("codeCopyBtn").addEventListener("click",async()=>{if(!renderCode())return;await copyText(genCode(),"codeMsg");});
+$("codeDlBtn").addEventListener("click",()=>{if(!renderCode())return;download(codeKind==="scrapy"?"spider.py":"scraper_generated.py",genCode(),"text/x-python");show("codeMsg","تم التنزيل.","Downloaded.","okm");logEv("نُزّل كود بايثون","Python code downloaded");});
+
+// ---- Sabouna AI assistant ----
+const ball=$("sabBall"),panel=$("sabPanel"),pupils=[...document.querySelectorAll(".pupil")];
+let eyeRaf=null,lastPointer=null;
+function moveEyes(){
+ eyeRaf=null;if(!lastPointer)return;
+ const r=ball.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ const dx=lastPointer.x-cx,dy=lastPointer.y-cy,len=Math.hypot(dx,dy)||1;
+ const mx=Math.max(-3,Math.min(3,dx/len*3)),my=Math.max(-3,Math.min(3,dy/len*4));
+ pupils.forEach(p=>p.style.transform="translate("+mx+"px,"+my+"px)");
+}
+function onPointer(e){lastPointer={x:e.clientX,y:e.clientY};if(!eyeRaf)eyeRaf=requestAnimationFrame(moveEyes);}
+document.addEventListener("pointermove",onPointer,{passive:true});
+document.addEventListener("pointerdown",onPointer,{passive:true});
+function openSab(){
+ panel.classList.remove("closing");panel.classList.add("open");
+ ball.setAttribute("aria-expanded","true");
+ if(!$("sabMsgs").children.length)sabSay(lang==="ar"?"أهلاً! أنا صابونة AI 🔴 اسألني عن المشروع أو بياناتك الحالية.":"Hi! I am Sabouna AI 🔴 Ask me about the project or your current data.","bot");
+ $("sabIn").focus();
+}
+function closeSab(){
+ ball.setAttribute("aria-expanded","false");
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(reduced){panel.classList.remove("open","closing");}
+ else{panel.classList.add("closing");panel.classList.remove("open");setTimeout(()=>panel.classList.remove("closing"),260);}
+ ball.focus();
+}
+ball.addEventListener("click",()=>panel.classList.contains("open")?closeSab():openSab());
+$("sabClose").addEventListener("click",closeSab);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panel.classList.contains("open"))closeSab();});
+function sabSay(text,who){const d=document.createElement("div");d.className="sm "+who;d.textContent=text;$("sabMsgs").appendChild(d);$("sabMsgs").scrollTop=1e9;return d;}
+function localAnswer(q){
+ const s=q.toLowerCase(),m=metrics(),ar=lang==="ar";
+ const df=dataFields();
+ const fieldPct=df.map(f=>({n:f.name,p:rows.length?(rows.filter(r=>String(r[f.name]??"").trim()).length/rows.length*100):0})).sort((a,b)=>a.p-b.p);
+ const noData=ar?"لا توجد بيانات مستخرجة بعد — الصق HTML واضغط «استخراج البيانات» أولاً.":"No extracted data yet — paste HTML and click Extract data first.";
+ if(/من صنع|من صمم|who (made|created|developed)|من أنت|who are you|ما اسمك|your name/.test(s))
+  return ar?"أنا صابونة AI 🔴، وصنعني المبرمج مرتضى (Programmer Mortada)، وهو أيضاً صانع هذا المشروع.":"I am Sabouna AI 🔴, made by Programmer Mortada (المبرمج مرتضى), who also made this project.";
+ if(/كم صف|how many rows/.test(s))
+  return rows.length?(ar?("استخرجت "+m.rows+" صفاً، منها "+m.dup+" مكررة، و"+m.empty+" خلية فارغة."):("You extracted "+m.rows+" rows, "+m.dup+" duplicates, "+m.empty+" empty cells.")):noData;
+ if(/اكتمال|completeness/.test(s))
+  return rows.length?(ar?("نسبة الاكتمال الحالية "+m.complete+"٪ من "+m.total+" خلية."):("Current completeness is "+m.complete+"% of "+m.total+" cells.")):noData;
+ if(/مكرر|duplicate/.test(s))
+  return rows.length?(ar?("يوجد "+m.dup+" صف مكرر. فعّل «إزالة المكرر عند التصدير» لاستبعادها."):("There are "+m.dup+" duplicate rows. Enable dedupe on export to exclude them.")):noData;
+ if(/أضعف حقل|weakest field|أقوى حقل|strongest field|متانة المحدد|selector robustness/.test(s)){
+  if(!rows.length||!fieldPct.length)return noData+" "+(ar?("متانة المحددات الحالية (تقدير إرشادي) "+m.robust+"/100."):("Current selector robustness (heuristic) is "+m.robust+"/100."));
+  return ar?("أضعف حقل: "+fieldPct[0].n+" ("+fieldPct[0].p.toFixed(1)+"٪)، وأقوى حقل: "+fieldPct[fieldPct.length-1].n+" ("+fieldPct[fieldPct.length-1].p.toFixed(1)+"٪). متانة المحددات العامة (تقدير إرشادي) "+m.robust+"/100."):("Weakest field: "+fieldPct[0].n+" ("+fieldPct[0].p.toFixed(1)+"%), strongest: "+fieldPct[fieldPct.length-1].n+" ("+fieldPct[fieldPct.length-1].p.toFixed(1)+"%). Overall selector robustness (heuristic) "+m.robust+"/100.");
+ }
+ if(/robots/.test(s))
+  return ar?"الصق محتوى robots.txt الحقيقي (المُعبأ مثال فقط)، أدخل المسار وUser-Agent، واضغط فحص. تُطبَّق أطول قاعدة مطابقة (Allow تتغلب عند التعادل) ويظهر Crawl-delay. احترم دائماً robots وشروط الموقع.":"Paste the real robots.txt (prefilled is only an example), enter path and User-Agent, click Check. Longest matching rule wins (Allow wins ties) and Crawl-delay is shown. Always respect robots and site terms.";
+ if(/cors|فشل الجلب|fetch fail|why.*fetch/.test(s))
+  return ar?"الجلب من المتصفح يمنعه CORS غالباً: الموقع لا يسمح بالقراءة من نطاق آخر. الصق HTML يدوياً أو استخدم scraper_studio.py من سطر الأوامر.":"Browser fetching is usually blocked by CORS: the site does not allow reading from another origin. Paste HTML manually or use the scraper_studio.py CLI.";
+ if(/توليد الكود|generate (the )?code|beautifulsoup|scrapy|كود بايثون|python code/.test(s))
+  return ar?"قسم توليد الكود يبني سكربت BeautifulSoup أو Scrapy spider أو سكربت stdlib من حقولك ومحدد الصف ونمط الصفحات والتأخير الحاليين (مع تنظيف Regex وإزالة المكرر إن فعّلتها) — انسخه أو نزّله .py.":"The code section builds a BeautifulSoup script, Scrapy spider, or stdlib script from your current fields, row selector, pagination pattern and delay (including regex cleanup and dedupe if enabled) — copy it or download .py.";
+ if(/لوحة التحكم|dashboard|مؤشرات اللوحة/.test(s))
+  return rows.length?(ar?("لوحة التحكم تعرض: "+m.rows+" صف، اكتمال "+m.complete+"٪، "+m.dup+" مكرر، متانة "+m.robust+"/100 — كلها محسوبة من بياناتك الفعلية."):("Dashboard: "+m.rows+" rows, "+m.complete+"% complete, "+m.dup+" duplicates, robustness "+m.robust+"/100 — all computed from your real data.")):noData;
+ if(/كيف أستخرج|how (do i|to) extract|كيف أستخدم|how (do i|to) use this|طريقة الاستخدام|how does this (tool|studio) work/.test(s))
+  return ar?"١) الصق HTML أو ارفعه أو حمّل النموذج. ٢) حدّد محدد الصف مثل .product. ٣) أضف حقولاً بمحددات CSS ونوع استخراج. ٤) اضغط استخراج، راجع لوحة التحكم، ثم صدّر CSV/JSON أو ولّد كود بايثون.":"1) Paste/upload HTML or load the sample. 2) Set the row selector e.g. .product. 3) Add fields with CSS selectors and extraction types. 4) Click Extract, review the dashboard, then export CSV/JSON or generate Python code.";
+ if(/ما هذا المشروع|what is this (project|studio|tool)|عن هذا المشروع|about this project/.test(s))
+  return ar?"هذا «استوديو استخراج الويب ببايثون» من صنع المبرمج مرتضى: استخراج حقيقي من HTML بمحددات CSS، تقييم متانة المحددات (تقدير إرشادي)، فحص robots.txt، تخطيط صفحات، وتوليد كود BeautifulSoup وScrapy وstdlib. وأنا صابونة AI مساعدك هنا.":"This is Python Web Scraping Studio by Programmer Mortada: real HTML extraction with CSS selectors, heuristic selector robustness scoring, robots.txt checking, pagination planning, and BeautifulSoup/Scrapy/stdlib code generation. I am Sabouna AI, your assistant here.";
+ return null;
+}
+let sabBusy=false;
+async function askSab(q){
+ if(!q.trim()||sabBusy)return;
+ openSab();sabSay(q,"me");
+ const local=localAnswer(q);
+ if(local){sabSay(local,"bot");return;} // local Q&A never enters server history
+ sabBusy=true;$("sabSend").disabled=true;
+ const wait=sabSay(t("thinking"),"bot");
+ const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),30000);
+ try{
+  const r=await fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl.signal,body:JSON.stringify({message:q,project:"Python Web Scraping Studio",lang:lang,history:sabHistory.slice(-10)})});
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok||data.error){wait.textContent=data.error?String(data.error):t("unavail");}
+  else{
+   wait.textContent=data.reply||t("unavail");
+   sabHistory.push({role:"user",content:q},{role:"assistant",content:wait.textContent});
+   if(sabHistory.length>20)sabHistory=sabHistory.slice(-20);
+  }
+ }catch(e){wait.textContent=t("unavail");}
+ finally{clearTimeout(timer);sabBusy=false;$("sabSend").disabled=false;}
+ $("sabMsgs").scrollTop=1e9;
+}
+$("sabForm").addEventListener("submit",e=>{e.preventDefault();const v=$("sabIn").value;$("sabIn").value="";askSab(v);});
+applyLang();
+logEv("فُتح الاستوديو","Studio opened");
+</script>
+</body>
+</html>
