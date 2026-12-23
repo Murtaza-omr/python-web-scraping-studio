@@ -2,7 +2,7 @@
 """
 Python Web Scraping Studio — CLI
 استوديو استخراج الويب ببايثون — أداة سطر أوامر
-Programmer Mortada / المبرمج مرتضى
+Developer Mortada / المطور مرتضى
 Stdlib only. Real CSS-selector subset engine over html.parser DOM.
 Ethics: respect robots.txt, Terms of Service, and rate limits.
 
@@ -23,7 +23,7 @@ from urllib.request import Request, urlopen
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
         "meta", "param", "source", "track", "wbr"}
 MAX_BYTES = 10 * 1024 * 1024
-USER_AGENT = "PythonWebScrapingStudio/1.0 (Programmer Mortada; respectful scraping)"
+USER_AGENT = "PythonWebScrapingStudio/1.0 (Developer Mortada; respectful scraping)"
 UA_TOKEN = "PythonWebScrapingStudio"
 
 
@@ -643,7 +643,7 @@ def robots_check(url, user_agent=UA_TOKEN):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(
-        description="Python Web Scraping Studio CLI — Programmer Mortada / المبرمج مرتضى")
+        description="Python Web Scraping Studio CLI — Developer Mortada / المطور مرتضى")
     ap.add_argument("--file", help="Local HTML file (max 10 MB)")
     ap.add_argument("--url", help="http/https URL to fetch")
     ap.add_argument("--row", default="", help="Row selector for repeating items, e.g. '.product'")

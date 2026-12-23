@@ -1,6 +1,6 @@
 # استوديو استخراج الويب ببايثون | Python Web Scraping Studio
 
-**المبرمج مرتضى / Programmer Mortada**
+**المطور مرتضى / Developer Mortada**
 
 ## العربية
 
@@ -101,4 +101,4 @@ https://murtaza-omr.github.io/python-web-scraping-studio/
 - هاتف / Phone: [+17633422732](tel:+17633422732)
 - هاتف / Phone: [+447576061496](tel:+447576061496)
 
-**المبرمج مرتضى / Programmer Mortada**
+**المطور مرتضى / Developer Mortada**

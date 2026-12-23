@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>استوديو استخراج الويب ببايثون | Python Web Scraping Studio — المبرمج مرتضى</title>
+<title>استوديو استخراج الويب ببايثون | Python Web Scraping Studio — المطور مرتضى</title>
 <style>
 :root{--bg:#070b1a;--card:rgba(255,255,255,.07);--card2:rgba(255,255,255,.11);--txt:#f2f5ff;--mut:#aab6d8;--acc:#22d3ee;--acc2:#a78bfa;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185;--red:#ef4444;--bd:rgba(255,255,255,.14)}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -5%,rgba(167,139,250,.35),transparent 60%),radial-gradient(800px 500px at 10% 0%,rgba(34,211,238,.28),transparent 60%),var(--bg);color:var(--txt);line-height:1.6}
@@ -63,7 +63,7 @@ footer{text-align:center;color:var(--mut);padding:26px 10px}footer a{color:var(-
 <body>
 <div class="wrap">
 <header>
-<div><h1 id="hTitle"></h1><div class="sub" id="hSub"></div><div class="credit">المبرمج مرتضى / Programmer Mortada</div></div>
+<div><h1 id="hTitle"></h1><div class="sub" id="hSub"></div><div class="credit">المطور مرتضى / Developer Mortada</div></div>
 <button id="langBtn" class="ghost shrink" type="button"></button>
 </header>
 <main>
@@ -196,7 +196,7 @@ rId:"معرّف id ثابت (+)",rTestid:"data-testid ثابت (+)",rClass:"كل
 askPh:"اسأل صابونة AI…",send:"إرسال",thinking:"صابونة AI تفكّر…",unavail:"خدمة صابونة AI غير متاحة حالياً. أسئلة المشروع والبيانات ما تزال تعمل محلياً.",
 sabClose:"إغلاق مساعد صابونة AI",sabOpen:"فتح مساعد صابونة AI",donutLabel:"رسم أنواع الاستخراج",dashLabel:"لوحة التحكم",
 chips:["ما هذا المشروع؟","كيف أستخرج البيانات؟","كم صفاً استخرجت؟","ما نسبة الاكتمال؟","ما أضعف حقل؟","كيف أفحص robots.txt؟"],
-foot:"تواصل",phone:"هاتف",madeBy:"من صنع المبرمج مرتضى / Programmer Mortada"},
+foot:"تواصل",phone:"هاتف",madeBy:"من صنع المطور مرتضى / Developer Mortada"},
 en:{title:"Python Web Scraping Studio",sub:"Extract real data from HTML with CSS selectors, score selector robustness, check robots.txt, plan pagination, and generate ready Python code.",langBtn:"العربية",
 dash:"Real Dashboard",chartComplete:"Per-field completeness %",chartTypes:"Extraction types",eventLog:"Real event log",
 mRows:"Rows extracted",mFields:"Fields",mComplete:"Completeness %",mEmpty:"Empty cells",mDup:"Duplicate rows",mAvg:"Avg text length",mRobust:"Selector robustness (fields+row) /100",mSize:"HTML size / elements",
@@ -221,7 +221,7 @@ rId:"Stable #id (+)",rTestid:"Stable data-testid (+)",rClass:"Stable classes (+)
 askPh:"Ask Sabouna AI…",send:"Send",thinking:"Sabouna AI is thinking…",unavail:"Sabouna AI service is currently unavailable. Project/data questions still work locally.",
 sabClose:"Close Sabouna AI assistant",sabOpen:"Open Sabouna AI assistant",donutLabel:"Extraction types chart",dashLabel:"Dashboard",
 chips:["What is this project?","How do I extract data?","How many rows did I extract?","What is completeness?","What is the weakest field?","How do I check robots.txt?"],
-foot:"Contact",phone:"Phone",madeBy:"Made by المبرمج مرتضى / Programmer Mortada"}};
+foot:"Contact",phone:"Phone",madeBy:"Made by المطور مرتضى / Developer Mortada"}};
 const t=k=>I[lang][k]||k;
 const pctSign=()=>lang==="ar"?"٪":"%";
 const SAMPLE=`<!-- SAMPLE DATA / بيانات نموذجية للتجربة فقط -->
@@ -639,7 +639,7 @@ function genCode(){
   "        return m.group(1)",
   "    return re.sub(pattern, \"\", value)"];
  if(codeKind==="bs")return [
-  "# Python Web Scraping Studio — Programmer Mortada / المبرمج مرتضى",
+  "# Python Web Scraping Studio — Developer Mortada / المطور مرتضى",
   "# pip install requests beautifulsoup4",
   "# Respect robots.txt, Terms of Service, and rate limits.",
   "import csv, re, time, requests",
@@ -687,7 +687,7 @@ function genCode(){
   "    writer.writerows(rows)",
   "print(f\"Wrote {len(rows)} rows to output.csv\")",""].join("\n");
  if(codeKind==="scrapy")return [
-  "# Python Web Scraping Studio — Programmer Mortada / المبرمج مرتضى",
+  "# Python Web Scraping Studio — Developer Mortada / المطور مرتضى",
   "# pip install scrapy  |  scrapy runspider spider.py -o output.csv",
   "# Respect robots.txt (ROBOTSTXT_OBEY=True), Terms of Service, and rate limits.",
   "import re",
@@ -728,7 +728,7 @@ function genCode(){
              "            self.seen.add(key)"]:[]),
   "            yield row",""].join("\n");
  return [
-  "# Python Web Scraping Studio (stdlib) — Programmer Mortada / المبرمج مرتضى",
+  "# Python Web Scraping Studio (stdlib) — Developer Mortada / المطور مرتضى",
   "# Uses the bundled scraper_studio.py engine (keep it next to this script).",
   "# Respect robots.txt, Terms of Service, and rate limits.",
   "import json, time",
@@ -774,7 +774,7 @@ function renderCode(){
 // ---- i18n ----
 function applyLang(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
- document.title=t("title")+" — "+(lang==="ar"?"المبرمج مرتضى":"Programmer Mortada");
+ document.title=t("title")+" — "+(lang==="ar"?"المطور مرتضى":"Developer Mortada");
  $("hTitle").textContent=t("title");$("hSub").textContent=t("sub");$("langBtn").textContent=t("langBtn");
  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
  $("sampleBtn").textContent=t("sample");$("fetchBtn").textContent=t("fetch");
@@ -923,7 +923,7 @@ function localAnswer(q){
  const fieldPct=df.map(f=>({n:f.name,p:rows.length?(rows.filter(r=>String(r[f.name]??"").trim()).length/rows.length*100):0})).sort((a,b)=>a.p-b.p);
  const noData=ar?"لا توجد بيانات مستخرجة بعد — الصق HTML واضغط «استخراج البيانات» أولاً.":"No extracted data yet — paste HTML and click Extract data first.";
  if(/من صنع|من صمم|who (made|created|developed)|من أنت|who are you|ما اسمك|your name/.test(s))
-  return ar?"أنا صابونة AI 🔴، وصنعني المبرمج مرتضى (Programmer Mortada)، وهو أيضاً صانع هذا المشروع.":"I am Sabouna AI 🔴, made by Programmer Mortada (المبرمج مرتضى), who also made this project.";
+  return ar?"أنا صابونة AI 🔴، وصنعني المطور مرتضى (Developer Mortada)، وهو أيضاً صانع هذا المشروع.":"I am Sabouna AI 🔴, made by Developer Mortada (المطور مرتضى), who also made this project.";
  if(/كم صف|how many rows/.test(s))
   return rows.length?(ar?("استخرجت "+m.rows+" صفاً، منها "+m.dup+" مكررة، و"+m.empty+" خلية فارغة."):("You extracted "+m.rows+" rows, "+m.dup+" duplicates, "+m.empty+" empty cells.")):noData;
  if(/اكتمال|completeness/.test(s))
@@ -945,7 +945,7 @@ function localAnswer(q){
  if(/كيف أستخرج|how (do i|to) extract|كيف أستخدم|how (do i|to) use this|طريقة الاستخدام|how does this (tool|studio) work/.test(s))
   return ar?"١) الصق HTML أو ارفعه أو حمّل النموذج. ٢) حدّد محدد الصف مثل .product. ٣) أضف حقولاً بمحددات CSS ونوع استخراج. ٤) اضغط استخراج، راجع لوحة التحكم، ثم صدّر CSV/JSON أو ولّد كود بايثون.":"1) Paste/upload HTML or load the sample. 2) Set the row selector e.g. .product. 3) Add fields with CSS selectors and extraction types. 4) Click Extract, review the dashboard, then export CSV/JSON or generate Python code.";
  if(/ما هذا المشروع|what is this (project|studio|tool)|عن هذا المشروع|about this project/.test(s))
-  return ar?"هذا «استوديو استخراج الويب ببايثون» من صنع المبرمج مرتضى: استخراج حقيقي من HTML بمحددات CSS، تقييم متانة المحددات (تقدير إرشادي)، فحص robots.txt، تخطيط صفحات، وتوليد كود BeautifulSoup وScrapy وstdlib. وأنا صابونة AI مساعدك هنا.":"This is Python Web Scraping Studio by Programmer Mortada: real HTML extraction with CSS selectors, heuristic selector robustness scoring, robots.txt checking, pagination planning, and BeautifulSoup/Scrapy/stdlib code generation. I am Sabouna AI, your assistant here.";
+  return ar?"هذا «استوديو استخراج الويب ببايثون» من صنع المطور مرتضى: استخراج حقيقي من HTML بمحددات CSS، تقييم متانة المحددات (تقدير إرشادي)، فحص robots.txt، تخطيط صفحات، وتوليد كود BeautifulSoup وScrapy وstdlib. وأنا صابونة AI مساعدك هنا.":"This is Python Web Scraping Studio by Developer Mortada: real HTML extraction with CSS selectors, heuristic selector robustness scoring, robots.txt checking, pagination planning, and BeautifulSoup/Scrapy/stdlib code generation. I am Sabouna AI, your assistant here.";
  return null;
 }
 let sabBusy=false;
